@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DEMON AIM LAB</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+    margin:0;
+    min-height:100vh;
+    background:
+      radial-gradient(circle at center,#300000 0%,#090000 35%,#020202 75%);
+    color:white;
+    font-family:Arial,sans-serif;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.app{
+    width:min(94vw,430px);
+    background:#090909;
+    border:1px solid #850000;
+    border-radius:20px;
+    padding:16px;
+    box-shadow:0 0 35px #ff000055;
+}
+
+.logo{
+    width:100%;
+    aspect-ratio:1/1;
+    object-fit:cover;
+    border-radius:14px;
+    border:2px solid #a00000;
+    box-shadow:0 0 25px #ff000066;
+    background:#050000;
+}
+
+.title{
+    text-align:center;
+    font-size:24px;
+    font-weight:900;
+    letter-spacing:4px;
+    margin:15px 0 4px;
+}
+
+.sub{
+    text-align:center;
+    color:#888;
+    font-size:12px;
+    margin-bottom:15px;
+}
+
+.item{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    background:#111;
+    border:1px solid #292929;
+    border-radius:12px;
+    padding:14px;
+    margin:9px 0;
+}
+
+.name{
+    font-weight:bold;
+}
+
+.switch{
+    width:52px;
+    height:29px;
+    background:#292929;
+    border-radius:30px;
+    padding:3px;
+    cursor:pointer;
+}
+
+.switch span{
+    display:block;
+    width:23px;
+    height:23px;
+    border-radius:50%;
+    background:#777;
+    transition:.2s;
+}
+
+.switch.on{
+    background:#b00000;
+}
+
+.switch.on span{
+    transform:translateX(23px);
+    background:#fff;
+}
+
+.slider{
+    margin-top:14px;
+    background:#111;
+    border:1px solid #292929;
+    border-radius:12px;
+    padding:14px;
+}
+
+.slider div{
+    display:flex;
+    justify-content:space-between;
+    margin-bottom:8px;
+}
+
+input{
+    width:100%;
+    accent-color:#d00000;
+}
+
+.status{
+    margin-top:12px;
+    padding:12px;
+    text-align:center;
+    border-radius:10px;
+    background:#160000;
+    color:#ff6666;
+    font-size:12px;
+}
+
+button{
+    width:100%;
+    margin-top:12px;
+    padding:13px;
+    border:0;
+    border-radius:10px;
+    background:#a00000;
+    color:#fff;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+button:active{
+    transform:scale(.98);
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<img
+class="logo"
+src="https://images.unsplash.com/photo-1577493340887-b7bfff550145?auto=format&fit=crop&w=900&q=90"
+alt="Demon">
+
+<div class="title">DEMON AIM LAB</div>
+<div class="sub">GAMING CONTROL • DEMO MODE</div>
+
+<div class="item">
+<div class="name">🎯 AIM LOCK</div>
+<div class="switch" onclick="toggle(this,'Aim Lock')">
+<span></span>
+</div>
+</div>
+
+<div class="item">
+<div class="name">👿 AIM CỔ</div>
+<div class="switch" onclick="toggle(this,'Aim Cổ')">
+<span></span>
+</div>
+</div>
+
+<div class="item">
+<div class="name">➖ ĐẠN THẲNG</div>
+<div class="switch" onclick="toggle(this,'Đạn Thẳng')">
+<span></span>
+</div>
+</div>
+
+<div class="item">
+<div class="name">🪶 NHẸ TÂM</div>
+<div class="switch" onclick="toggle(this,'Nhẹ Tâm')">
+<span></span>
+</div>
+</div>
+
+<div class="slider">
+<div>
+<b>⚡ FPS</b>
+<b id="fps">90</b>
+</div>
+<input
+type="range"
+min="30"
+max="240"
+value="90"
+oninput="fps.innerText=this.value">
+</div>
+
+<div class="slider">
+<div>
+<b>🎯 Độ nhẹ tâm</b>
+<b id="sens">50%</b>
+</div>
+<input
+type="range"
+min="0"
+max="100"
+value="50"
+oninput="sens.innerText=this.value+'%'">
+</div>
+
+<div class="status" id="status">
+● DEMO READY
+</div>
+
+<button onclick="resetAll()">↻ RESET</button>
+
+</div>
+
+<script>
+function toggle(el,name){
+    el.classList.toggle("on");
+
+    if(el.classList.contains("on")){
+        status.innerText="● "+name+" — BẬT (DEMO)";
+    }else{
+        status.innerText="● "+name+" — TẮT";
+    }
+}
+
+function resetAll(){
+    document.querySelectorAll(".switch")
+      .forEach(x=>x.classList.remove("on"));
+
+    document.querySelectorAll("input")[0].value=90;
+    document.querySelectorAll("input")[1].value=50;
+
+    fps.innerText="90";
+    sens.innerText="50%";
+    status.innerText="● DEMO READY";
+}
+</script>
+
+</body>
+  </html>
